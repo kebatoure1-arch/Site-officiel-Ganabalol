@@ -1,0 +1,14 @@
+# dépendances et builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# variables d'environnement (ne jamais versionner)
+.env
+.env*.local
+.env.*
+
+# système
+.DS_Store
+npm-debug.log*
