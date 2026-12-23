@@ -53,15 +53,20 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="wrap">
           <h2>{t.metiersTitle}</h2>
           <p className="lead">{t.metiersText}</p>
+          <div className="story">
+          <div className="stage" aria-hidden="true">
+            <div>{expertises.map((e, i) => <Plot key={e.slug} step={i} />)}</div>
+          </div>
           <div className="metiers">
             {expertises.map((e, i) => (
-              <Link key={e.slug} className="metier rise" href={p(`/expertises/${e.slug}/`)}>
+              <Link key={e.slug} className="metier" href={p(`/expertises/${e.slug}/`)}>
                 <Plot step={i} />
                 <h3>{tr(e.title, lang)}</h3>
                 <p>{tr(e.short, lang)}</p>
                 <span className="link-arrow" aria-hidden="true">{t.more}</span>
               </Link>
             ))}
+          </div>
           </div>
         </div>
       </section>

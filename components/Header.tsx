@@ -20,7 +20,7 @@ export default function Header({ lang }: { lang: Lang }) {
       <a className="skip" href="#main">{t.skip}</a>
       <div className="wrap header-row">
         <Link href={p('/')} className="brand" aria-label="SCI GANABALOL">
-          <img src="/img/logo-ganabalol.png" alt="SCI GANABALOL" width="640" height="427" />
+          <img src="/img/logo-verre.png" alt="SCI GANABALOL" width="620" height="345" />
         </Link>
         <nav aria-label={t.menu} className="nav-desktop"><NavLinks items={items} /></nav>
         <div className="header-tools">
