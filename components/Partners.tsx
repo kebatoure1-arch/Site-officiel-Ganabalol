@@ -1,6 +1,9 @@
+import Link from 'next/link'
 import { partners, tr, type Lang } from '@/lib/data'
+import { ui } from '@/lib/ui'
 
 export default function Partners({ lang }: { lang: Lang }) {
+  const t = ui(lang)
   return (
     <ul className="partners">
       {partners.map((p) => (
@@ -11,6 +14,10 @@ export default function Partners({ lang }: { lang: Lang }) {
           <p>{tr(p.role, lang)}</p>
         </li>
       ))}
+      <li className="partner-join">
+        <p>{t.joinText}</p>
+        <Link className="link-arrow" href={`/${lang}/contact/`}>{t.joinBtn}</Link>
+      </li>
     </ul>
   )
 }

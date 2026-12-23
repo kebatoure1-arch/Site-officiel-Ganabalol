@@ -97,6 +97,8 @@ export type Project = {
   summary: T
   body: T[]
   facts: { label: T; value: T }[]
+  mix?: { label: T; n: number }[] // répartition des lots
+  distances?: { label: T; n: number }[] // km à vol d'oiseau
   features?: T[]
   plans?: { src: string; caption: T }[]
   mapUrl: string
@@ -132,6 +134,12 @@ export const projects: Project[] = [
       { label: { fr: 'Boutiques', en: 'Shops' }, value: { fr: '20 + 1 centre commercial', en: '20 + 1 shopping centre' } },
       { label: { fr: 'Livraison', en: 'Delivery' }, value: { fr: '3 phases sur 48 mois', en: '3 phases over 48 months' } },
       { label: { fr: 'Prix', en: 'Prices' }, value: { fr: 'Sur demande', en: 'On request' } },
+    ],
+    mix: [
+      { label: { fr: 'Villas F4 à F6', en: 'F4–F6 villas' }, n: 215 },
+      { label: { fr: 'Appartements R+10', en: '10-storey apartments' }, n: 208 },
+      { label: { fr: 'Appartements R+4', en: '4-storey apartments' }, n: 80 },
+      { label: { fr: 'Boutiques et centre commercial', en: 'Shops and shopping centre' }, n: 21 },
     ],
     features: [
       { fr: 'Mosquée', en: 'Mosque' },
@@ -178,6 +186,11 @@ export const projects: Project[] = [
       { label: { fr: 'Autoroute A1', en: 'A1 motorway' }, value: { fr: '≈ 2,7 km (échangeur route de Popenguine)', en: '≈ 2.7 km (Popenguine road interchange)' } },
       { label: { fr: 'Aéroport AIBD', en: 'AIBD airport' }, value: { fr: '≈ 10 km à vol d’oiseau', en: '≈ 10 km as the crow flies' } },
     ],
+    distances: [
+      { label: { fr: 'Autoroute A1, échangeur de Popenguine', en: 'A1 motorway, Popenguine interchange' }, n: 2.7 },
+      { label: { fr: 'Port de Ndayane', en: 'Ndayane port' }, n: 5 },
+      { label: { fr: 'Aéroport AIBD', en: 'AIBD airport' }, n: 10 },
+    ],
     mapUrl: 'https://www.openstreetmap.org/?mlat=14.5680&mlon=-17.0821#map=14/14.5680/-17.0821',
     art: 'port',
   },
@@ -197,13 +210,13 @@ export const projects: Project[] = [
         en: 'The programme covers a 90-hectare titled plot in Bambylor, on the Dakar – Lac Rose axis. It is developed under an agreement between SCI GANABALOL and FONCAB.',
       },
       {
-        fr: 'Typologies, nombre de logements et calendrier : [À COMPLÉTER].',
-        en: 'Unit types, number of homes and schedule: [TO BE COMPLETED].',
+        fr: 'Les typologies, le nombre de logements et le calendrier seront communiqués au lancement du programme.',
+        en: 'Unit types, number of homes and schedule will be announced when the programme launches.',
       },
     ],
     facts: [
       { label: { fr: 'Superficie', en: 'Area' }, value: { fr: '90 ha', en: '90 ha' } },
-      { label: { fr: 'Statut foncier', en: 'Land status' }, value: { fr: 'Titre foncier [n° À COMPLÉTER]', en: 'Land title [no. TO BE COMPLETED]' } },
+      { label: { fr: 'Statut foncier', en: 'Land status' }, value: { fr: 'Titre foncier', en: 'Land title' } },
       { label: { fr: 'Cadre', en: 'Framework' }, value: { fr: 'Convention avec le FONCAB', en: 'Agreement with FONCAB' } },
     ],
     mapUrl: 'https://www.openstreetmap.org/search?query=Bambylor%2C%20S%C3%A9n%C3%A9gal',
@@ -224,9 +237,10 @@ export const partners: { slug: string; name: string; role: T; logo?: string }[] 
   { slug: 'globelink', name: 'Globelink Holding', role: { fr: 'Partenaire international : logistique, mines, investissement et énergie propre', en: 'International partner: logistics, mining, investment and clean energy' }, logo: '/img/partenaires/globelink.png' },
 ]
 
-export const news: { slug: string; date: T; title: T; text: T; tag: T }[] = [
+export const news: { slug: string; date: T; title: T; text: T; tag: T; photo?: string }[] = [
   {
     slug: 'convention-sonam-sonac',
+    photo: '/img/partenariats/convention-sonam-sonac-1.jpg',
     date: { fr: 'Décembre 2026', en: 'December 2026' },
     tag: { fr: 'Partenariat', en: 'Partnership' },
     title: { fr: 'Convention de partenariat avec SONAM Assurances et la SONAC', en: 'Partnership agreement with SONAM Assurances and SONAC' },

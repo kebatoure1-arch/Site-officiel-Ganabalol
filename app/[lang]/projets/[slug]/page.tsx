@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Art from '@/components/Art'
+import ProjectChart from '@/components/ProjectChart'
+import Zoom from '@/components/Zoom'
 import ContactForm from '@/components/ContactForm'
 import { LANGS, projects, tr, type Lang } from '@/lib/data'
 import { ui } from '@/lib/ui'
@@ -29,7 +31,7 @@ export default async function ProjectPage({ params }: P) {
   return (
     <>
       <section className="project-hero">
-        <Art kind={p.art} label={p.name} />
+        <Art kind={p.art} />
         <div className="wrap project-hero-text">
           <p className="crumb"><Link href={`/${lang}/projets/`}>{t.nav.projects}</Link></p>
           <h1>{p.name}</h1>
@@ -43,6 +45,7 @@ export default async function ProjectPage({ params }: P) {
           <div>
             <p className="lead">{tr(p.summary, lang)}</p>
             {p.body.map((b) => <p key={b.fr}>{tr(b, lang)}</p>)}
+            <ProjectChart p={p} lang={lang} />
             {p.features && (
               <>
                 <h2>{t.features}</h2>
@@ -50,7 +53,7 @@ export default async function ProjectPage({ params }: P) {
               </>
             )}
           </div>
-          <aside className="mission">
+          <div className="mission sticky">
             <h2>{t.facts}</h2>
             <dl className="idlist">
               {p.facts.map((f) => (
@@ -60,7 +63,7 @@ export default async function ProjectPage({ params }: P) {
             <h3>{t.location}</h3>
             <p>{tr(p.place, lang)}</p>
             <a className="link-arrow" href={p.mapUrl} target="_blank" rel="noopener">{t.openMap}</a>
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -68,10 +71,12 @@ export default async function ProjectPage({ params }: P) {
         <section className="band band-sand">
           <div className="wrap">
             <h2>{t.plans}</h2>
-            <div className="plans" tabIndex={0} aria-label={t.plans}>
-              {p.plans.map((pl) => (
+            <div className="plans" tabIndex={0} role="group" aria-label={t.plans}>
+              {p.plans.map((pl, n) => (
                 <figure key={pl.src}>
-                  <img src={pl.src} alt={tr(pl.caption, lang)} loading="lazy" width="800" height="1120" />
+                  <Zoom id={`plan-${n}`} src={pl.src} alt={tr(pl.caption, lang)} open={t.zoom} close={t.close}>
+                    <img src={pl.src} alt="" loading="lazy" width="800" height="1120" />
+                  </Zoom>
                   <figcaption>{tr(pl.caption, lang)}</figcaption>
                 </figure>
               ))}
@@ -92,8 +97,8 @@ export default async function ProjectPage({ params }: P) {
       </section>
 
       <nav className="wrap pager" aria-label={t.nav.projects}>
-        <Link href={`/${lang}/projets/${prev.slug}/`}>← {t.prev} : {prev.name}</Link>
-        <Link href={`/${lang}/projets/${next.slug}/`}>{t.next} : {next.name} →</Link>
+        <Link href={`/${lang}/projets/${prev.slug}/`}><span>{t.prev}</span>{prev.name}</Link>
+        <Link href={`/${lang}/projets/${next.slug}/`}><span>{t.next}</span>{next.name}</Link>
       </nav>
     </>
   )

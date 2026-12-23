@@ -13,13 +13,13 @@ export default async function Contact({ params }: { params: Promise<{ lang: stri
       <PageHero title={t.contactTitle} lead={t.contactLead} />
       <section className="band">
         <div className="wrap split">
-          <aside className="mission">
+          <div className="mission">
             <dl className="idlist">
               <div><dt>{t.address}</dt><dd><a href={company.mapUrl} target="_blank" rel="noopener">{company.address}</a></dd></div>
               <div><dt>{t.phoneL}</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
               <div><dt>{t.emailL}</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
             </dl>
-          </aside>
+          </div>
           <ContactForm lang={lang} />
         </div>
       </section>

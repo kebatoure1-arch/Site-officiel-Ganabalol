@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import Plot from '@/components/Plot'
 import PageHero from '@/components/PageHero'
 import { LANGS, expertises, tr, type Lang } from '@/lib/data'
 import { ui } from '@/lib/ui'
@@ -27,10 +28,13 @@ export default async function Expertise({ params }: P) {
       <PageHero crumb={t.nav.expertises} title={tr(e.title, lang)} lead={tr(e.short, lang)} />
       <section className="band">
         <div className="wrap">
-          <p className="lead narrow">{tr(e.intro, lang)}</p>
+          <div className="split exp-intro">
+            <p className="lead">{tr(e.intro, lang)}</p>
+            <Plot step={expertises.indexOf(e)} />
+          </div>
           <div className="values">
             {e.points.map((pt) => (
-              <div key={pt.title.fr}><h3>{tr(pt.title, lang)}</h3><p>{tr(pt.text, lang)}</p></div>
+              <div key={pt.title.fr}><h2>{tr(pt.title, lang)}</h2><p>{tr(pt.text, lang)}</p></div>
             ))}
           </div>
         </div>
@@ -41,8 +45,10 @@ export default async function Expertise({ params }: P) {
           <div className="metiers light">
             {expertises.filter((x) => x.slug !== e.slug).map((x) => (
               <Link key={x.slug} className="metier" href={`/${lang}/expertises/${x.slug}/`}>
+                <Plot step={expertises.indexOf(x)} />
                 <h3>{tr(x.title, lang)}</h3>
                 <p>{tr(x.short, lang)}</p>
+                <span className="link-arrow" aria-hidden="true">{t.more}</span>
               </Link>
             ))}
           </div>

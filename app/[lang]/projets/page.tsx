@@ -13,7 +13,7 @@ export default async function Projects({ params }: { params: Promise<{ lang: str
       <PageHero title={t.projectsTitle} lead={t.projectsLead} />
       <section className="band">
         <div className="wrap cards">
-          {projects.map((p) => <ProjectCard key={p.slug} p={p} lang={lang} />)}
+          {projects.map((p, i) => <ProjectCard key={p.slug} p={p} lang={lang} feature={i === 0} as="h2" />)}
         </div>
       </section>
     </>

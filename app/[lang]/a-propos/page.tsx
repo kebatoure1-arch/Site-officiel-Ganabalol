@@ -21,7 +21,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
             <h3>{t.missionTitle}</h3>
             <p>{t.missionText}</p>
           </div>
-          <aside className="mission">
+          <div className="mission">
             <h3>{t.idTitle}</h3>
             <dl className="idlist">
               <div><dt>{lang === 'fr' ? 'Forme' : 'Legal form'}</dt><dd>{tr(company.form, lang)}</dd></div>
@@ -30,7 +30,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
               <div><dt>NINEA</dt><dd>{company.ninea}</dd></div>
               <div><dt>{t.address}</dt><dd>{company.address}</dd></div>
             </dl>
-          </aside>
+          </div>
         </div>
       </section>
       <section className="band band-sand">

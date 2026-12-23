@@ -1,9 +1,12 @@
 import Link from 'next/link'
 import Art from '@/components/Art'
+import Parcels from '@/components/Parcels'
+import Plot from '@/components/Plot'
 import ProjectCard from '@/components/ProjectCard'
+import NewsCard from '@/components/NewsCard'
 import Partners from '@/components/Partners'
 import PhotoGallery from '@/components/PhotoGallery'
-import { expertises, projects, news, company, tr, type Lang } from '@/lib/data'
+import { expertises, projects, news, tr, type Lang } from '@/lib/data'
 import { ui } from '@/lib/ui'
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -13,32 +16,36 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <section className="hero">
-        <div className="wrap hero-grid">
+        <Art kind="hero" />
+        <div className="wrap">
           <div className="hero-text">
-            <p className="kicker">{tr(company.tagline, lang)}</p>
             <h1>{t.heroTitle}</h1>
             <p className="lead">{t.heroText}</p>
             <div className="actions">
-              <Link className="btn" href={p('/projets/')}>{t.heroCta1}</Link>
+              <Link className="btn btn-gold" href={p('/projets/')}>{t.heroCta1}</Link>
               <Link className="btn btn-ghost" href={p('/contact/')}>{t.heroCta2}</Link>
             </div>
           </div>
-          <div className="hero-art"><Art kind="hero" label="SCI GANABALOL" /></div>
         </div>
       </section>
 
+      <dl className="wrap stats">
+        {t.stats.map((s) => (
+          <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>
+        ))}
+      </dl>
+
       <section className="band">
         <div className="wrap split">
-          <div>
-            <p className="kicker">{t.introKicker}</p>
+          <div className="rise">
             <h2>{t.introTitle}</h2>
-            <p>{t.introText}</p>
+            <p className="lead">{t.introText}</p>
             <Link className="link-arrow" href={p('/a-propos/')}>{t.more}</Link>
           </div>
-          <aside className="mission">
+          <div className="mission rise">
             <h3>{t.missionTitle}</h3>
             <p>{t.missionText}</p>
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -48,18 +55,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <p className="lead">{t.metiersText}</p>
           <div className="metiers">
             {expertises.map((e, i) => (
-              <Link key={e.slug} className="metier" href={p(`/expertises/${e.slug}/`)}>
-                <span className="metier-n" aria-hidden="true">{i + 1}</span>
+              <Link key={e.slug} className="metier rise" href={p(`/expertises/${e.slug}/`)}>
+                <Plot step={i} />
                 <h3>{tr(e.title, lang)}</h3>
                 <p>{tr(e.short, lang)}</p>
+                <span className="link-arrow" aria-hidden="true">{t.more}</span>
               </Link>
             ))}
           </div>
-          <dl className="stats">
-            {t.stats.map((s) => (
-              <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>
-            ))}
-          </dl>
         </div>
       </section>
 
@@ -73,7 +76,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <Link className="link-arrow" href={p('/projets/')}>{t.nav.allProjects}</Link>
           </div>
           <div className="cards">
-            {projects.map((pr) => <ProjectCard key={pr.slug} p={pr} lang={lang} />)}
+            {projects.map((pr, i) => <ProjectCard key={pr.slug} p={pr} lang={lang} feature={i === 0} />)}
           </div>
         </div>
       </section>
@@ -93,18 +96,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <Link className="link-arrow" href={p('/actualites/')}>{t.newsAll}</Link>
           </div>
           <div className="news">
-            {news.map((n) => (
-              <article key={n.slug} className="ncard">
-                <p className="ncard-meta"><span className="badge">{tr(n.tag, lang)}</span> {tr(n.date, lang)}</p>
-                <h3>{tr(n.title, lang)}</h3>
-                <p>{tr(n.text, lang)}</p>
-              </article>
-            ))}
+            {news.map((n) => <NewsCard key={n.slug} n={n} lang={lang} />)}
           </div>
         </div>
       </section>
 
       <section className="cta">
+        <Parcels />
         <div className="wrap cta-row">
           <div>
             <h2>{t.ctaTitle}</h2>
