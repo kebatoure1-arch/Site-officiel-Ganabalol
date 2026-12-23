@@ -10,7 +10,7 @@ export const company = {
   name: 'SCI GANABALOL',
   form: { fr: 'Société civile immobilière', en: 'Real estate company (SCI)' },
   tagline: { fr: 'Des opportunités immobilières sans frontières', en: 'Real estate opportunities without borders' },
-  founded: 2013,
+  founded: 2000,
   rccm: 'SN DKR 2013 B 19468',
   ninea: '0044943933',
   manager: 'M. Djiby Abdoulaye DIENG',
