@@ -86,6 +86,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
+      <section className="photo-band">
+        <img src="/img/villas/rue-f4.jpg" alt="" loading="lazy" width="1174" height="896" />
+        <div className="wrap">
+          <div>
+            <h2>{t.villasHome}</h2>
+            <p className="lead">{t.villasHomeText}</p>
+            <Link className="btn btn-gold" href={p('/villas/')}>{t.villasCta}</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="band band-sand">
         <div className="wrap">
           <h2>{t.partnersTitle}</h2>

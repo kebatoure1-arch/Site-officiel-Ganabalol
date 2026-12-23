@@ -438,3 +438,58 @@ p { margin: 0 0 1em; }
 }
 .nav-desktop .nav-list > li > * { white-space: nowrap; }
 @media (min-width: 1081px) and (max-width: 1260px) { .header-tools .phone { display: none; } }
+
+/* ===== Présentation et villas ===== */
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ticks li { position: relative; padding-left: 30px; }
+.ticks li::before { content: ''; position: absolute; left: 2px; top: .38em; width: 14px; height: 7px; border: solid var(--gold-500); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.triad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
+.triad h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.triad p { margin: 0; font-size: 18px; }
+.domains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(32px, 6vw, 96px); margin-top: 36px; }
+.domains > div { border-top: 3px solid var(--navy-800); padding-top: 20px; }
+.domains h3 { font-size: 24px; }
+.values.five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.values.five > div { grid-column: span 2; }
+.values.five > div:nth-child(n+4) { grid-column: span 3; }
+.commit .ticks { font-size: 19px; }
+.split.commit { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.band-line > .wrap { border-top: 1px solid var(--line); padding-top: var(--band); }
+.band-line { padding-top: 0; }
+
+.photo-band { position: relative; overflow: hidden; background: var(--navy-900); color: #e6ebf6; }
+.photo-band > img { position: absolute; right: 0; top: 0; width: 66%; height: 100%; object-fit: cover; object-position: 60% 60%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+.photo-band .wrap { position: relative; display: grid; align-items: center; min-height: clamp(480px, 62vh, 640px); padding-block: 64px; }
+.photo-band .wrap > div { max-width: min(44%, 520px); }
+.photo-band h1, .photo-band h2 { color: var(--white); }
+.photo-band .lead { color: #dbe3f3; margin-bottom: 1.5em; }
+.photo-hero .wrap { min-height: clamp(560px, 78vh, 780px); padding-top: 128px; }
+
+.villa + .villa { background: var(--sand); }
+.villa-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.villa-facade { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 70%; border-radius: var(--radius); }
+.villa-area { font: 800 clamp(30px, 3.4vw, 44px)/1.1 var(--font-display); color: var(--navy-800); margin: 0 0 .5em; }
+.villa-area span { font-size: 18px; font-weight: 600; }
+.villa-plans { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: clamp(32px, 5vw, 64px); }
+.villa-plans figure { margin: 0; flex: 0 1 440px; }
+.villa-plans img { border-radius: var(--radius-sm); }
+.villa-plans figcaption { font: 600 16px var(--font-display); color: var(--navy-800); margin-top: 12px; }
+.evo { margin: 0; display: grid; gap: 14px; }
+.evo div { background: var(--gold-300); color: var(--navy-900); border-radius: var(--radius-sm); padding: 18px 24px; }
+.evo div:first-child { width: 54%; min-width: 190px; background: var(--white); }
+.evo dt { font-weight: 600; }
+.evo dd { margin: 0; font: 800 clamp(26px, 3vw, 38px)/1.2 var(--font-display); }
+.methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); margin-top: 32px; }
+.methods img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); margin-bottom: 20px; }
+.methods h3 { font-size: 24px; }
+.cta .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 860px) {
+  .triad, .domains, .villa-top, .methods, .split.commit { grid-template-columns: minmax(0, 1fr); }
+  .values.five > div, .values.five > div:nth-child(n+4) { grid-column: 1 / -1; }
+  .photo-band { display: flex; flex-direction: column; }
+  .photo-band > img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; -webkit-mask-image: none; mask-image: none; }
+  .photo-band .wrap, .photo-hero .wrap { min-height: 0; padding-block: 32px 48px; }
+  .photo-band .wrap > div { max-width: none; }
+}
+.cta .small { color: #c3cee6; }
+#f5 .villa-facade { aspect-ratio: 1; object-position: 50% 45%; }

@@ -20,6 +20,7 @@ export default function Footer({ lang }: { lang: Lang }) {
             <li><Link href={p('/a-propos/')}>{t.nav.about}</Link></li>
             <li><Link href={p('/expertises/developpement-foncier/')}>{t.nav.expertises}</Link></li>
             <li><Link href={p('/projets/')}>{t.nav.projects}</Link></li>
+            <li><Link href={p('/villas/')}>{t.nav.villas}</Link></li>
             <li><Link href={p('/actualites/')}>{t.nav.news}</Link></li>
             <li><Link href={p('/contact/')}>{t.nav.contact}</Link></li>
           </ul>

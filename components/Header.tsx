@@ -12,6 +12,7 @@ export default function Header({ lang }: { lang: Lang }) {
     { label: t.nav.about, href: p('/a-propos/') },
     { label: t.nav.expertises, match: p('/expertises/'), sub: expertises.map((e) => ({ label: tr(e.title, lang), href: p(`/expertises/${e.slug}/`) })) },
     { label: t.nav.projects, match: p('/projets/'), sub: [...projects.map((x) => ({ label: x.name, href: p(`/projets/${x.slug}/`) })), { label: t.nav.allProjects, href: p('/projets/') }] },
+    { label: t.nav.villas, href: p('/villas/') },
     { label: t.nav.news, href: p('/actualites/') },
     { label: t.nav.contact, href: p('/contact/') },
   ]
